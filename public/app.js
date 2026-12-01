@@ -55,6 +55,9 @@ composer.addEventListener('submit', async event => {
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ name: byId('name').value.trim(), idea, ...preferences }),
     });
+    if (!response.headers.get('content-type')?.includes('application/json')) {
+      throw new Error('O servidor retornou uma resposta inesperada (HTTP ' + response.status + '). Aguarde a implantação terminar e tente novamente.');
+    }
     const result = await response.json();
     if (!response.ok) throw new Error(result.error);
     byId('status').textContent = '';
