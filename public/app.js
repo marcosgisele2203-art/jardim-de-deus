@@ -23,9 +23,10 @@ dialog.addEventListener('close', () => {
     tone: byId('tone').value,
     situation: occasion !== 'Acolher alguém' ? '' :
       situation === 'Outra situação' ? byId('other-situation').value.trim() || situation : situation,
+    fruit: byId('fruit').value,
     blessing: byId('blessing').checked,
   };
-  const summary = [preferences.occasion, preferences.tone, preferences.blessing && 'Bênção']
+  const summary = [preferences.occasion, preferences.tone, preferences.fruit, preferences.blessing && 'Bênção']
     .filter(Boolean).join(' · ');
   byId('preferences').textContent = summary;
   byId('preferences').hidden = !summary;
