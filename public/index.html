@@ -6,6 +6,7 @@
   <title>Mensageiro · Jardim de Deus</title>
   <link rel="stylesheet" href="/style.css">
   <script src="/app.js" defer></script>
+  <script src="/card.js" defer></script>
 </head>
 <body>
   <main>
@@ -26,6 +27,7 @@
       <label for="message">Sua mensagem</label>
       <textarea id="message" maxlength="2000" rows="6"></textarea>
       <button class="secondary" id="copy">Copiar mensagem</button>
+      <button type="button" id="create-card">Criar cartão</button>
       <p id="copy-status" role="status"></p>
     </section>
   </main>
@@ -62,6 +64,19 @@
       <p id="fruit-reference">Gálatas 5:22–23</p>
       <label class="check"><input type="checkbox" id="blessing"> Incluir uma bênção</label>
       <button value="apply">Aplicar</button>
+    </form>
+  </dialog>
+  <dialog id="card-editor" aria-labelledby="card-title">
+    <h2 id="card-title">Criar cartão</h2>
+    <label for="card-photo">Foto opcional</label>
+    <input id="card-photo" type="file" accept="image/jpeg,image/png,image/webp">
+    <p>A foto é usada no cartão diretamente no seu dispositivo.</p>
+    <p id="card-status" role="status"></p>
+    <canvas id="card-preview" width="1080" height="760" aria-label="Prévia do cartão" style="display:block;width:100%;height:auto"></canvas>
+    <button type="button" id="card-download">Baixar cartão</button>
+    <button type="button" id="card-share" class="secondary">Compartilhar</button>
+    <form method="dialog">
+      <button class="secondary">Voltar à mensagem</button>
     </form>
   </dialog>
 </body>
