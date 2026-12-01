@@ -33,6 +33,7 @@ async function createMessage(request, response) {
       return json(response, 400, { error: 'Escreva o que deseja dizer em até 1.000 caracteres.' });
     }
 
+    console.info('[mensageiro] Enviando solicitação à OpenAI');
     const result = await fetch('https://api.openai.com/v1/responses', {
       method: 'POST',
       headers: {
@@ -49,6 +50,7 @@ async function createMessage(request, response) {
       signal: AbortSignal.timeout(25000),
     });
 
+    console.info('[mensageiro] HTTP da OpenAI:', result.status);
     if (!result.ok) return json(response, 502, { error: 'A IA está indisponível. Tente novamente ou use sua frase.' });
     const data = await result.json();
     const message = data.output?.flatMap(item => item.content || [])
@@ -56,7 +58,8 @@ async function createMessage(request, response) {
       .map(item => item.text).join('').trim();
     if (!message) return json(response, 502, { error: 'A IA não retornou uma mensagem. Tente novamente.' });
     return json(response, 200, { message });
-  } catch {
+  } catch (error) {
+    console.error('[mensageiro] Falha na geração:', error.name, error.cause?.code || '');
     return json(response, 500, { error: 'Não foi possível gerar a mensagem. Tente novamente.' });
   }
 }
@@ -66,6 +69,7 @@ http.createServer((request, response) => {
     return json(response, 200, { status: 'ok' });
   }
   if (request.method === 'POST' && request.url === '/api/message') {
+    console.info('[mensageiro] POST /api/message recebido');
     return createMessage(request, response);
   }
   const asset = Object.hasOwn(assets, request.url) && assets[request.url];
