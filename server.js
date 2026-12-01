@@ -51,6 +51,19 @@ async function createMessage(request, response) {
     });
 
     console.info('[mensageiro] HTTP da OpenAI:', result.status);
+    if (result.status === 429) {
+      const data = await result.json().catch(() => null);
+      const code = data?.error?.code;
+      if (['insufficient_quota', 'billing_hard_limit_reached', 'organization_usage_limit_exceeded'].includes(code)) {
+        console.warn('[mensageiro] Cota da API indisponível:', code);
+        return json(response, 429, { error: 'A API da OpenAI está sem cota disponível. Verifique o saldo e os limites da conta da API.' });
+      }
+      if (code === 'rate_limit_exceeded' || code === 'slow_down') {
+        console.warn('[mensageiro] Limite temporário da API:', code);
+        return json(response, 429, { error: 'A OpenAI atingiu um limite temporário de solicitações. Aguarde um pouco e tente novamente.' });
+      }
+      return json(response, 429, { error: 'A OpenAI retornou HTTP 429. Verifique o saldo e os limites da API ou tente novamente em instantes.' });
+    }
     if (!result.ok) return json(response, 502, { error: 'A IA está indisponível. Tente novamente ou use sua frase.' });
     const data = await result.json();
     const message = data.output?.flatMap(item => item.content || [])
