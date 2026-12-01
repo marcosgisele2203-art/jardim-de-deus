@@ -3,6 +3,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 
 const assets = {
+  '/cadastro': ['cadastro.html', 'text/html'],
   '/': ['index.html', 'text/html'],
   '/card.js': ['card.js', 'text/javascript'],
   '/app.js': ['app.js', 'text/javascript'],
