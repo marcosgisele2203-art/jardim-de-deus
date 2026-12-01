@@ -2,7 +2,6 @@ const cardDialog = document.querySelector('#card-editor');
 const photo = document.querySelector('#card-photo');
 const canvas = document.querySelector('#card-preview');
 const cardStatus = document.querySelector('#card-status');
-const generateChibi = document.querySelector('#card-chibi');
 const download = document.querySelector('#card-download');
 const share = document.querySelector('#card-share');
 const messageField = document.querySelector('#message');
@@ -70,38 +69,29 @@ document.querySelector('#create-card').addEventListener('click', () => {
   cardDialog.showModal();
 });
 
-photo.addEventListener('change', () => {
-  imageVersion++;
+photo.addEventListener('change', async () => {
+  const version = ++imageVersion;
   illustration = undefined;
   cardStatus.textContent = '';
   drawCard();
-});
-
-generateChibi.addEventListener('click', async () => {
   const file = photo.files[0];
-  if (!file || !['image/jpeg', 'image/png', 'image/webp'].includes(file.type) || file.size > 8 * 1024 * 1024) {
+  if (!file) return;
+  if (!['image/jpeg', 'image/png', 'image/webp'].includes(file.type) || file.size > 8 * 1024 * 1024) {
     cardStatus.textContent = 'Escolha uma foto JPG, PNG ou WebP de até 8 MB.';
     return;
   }
-
-  const version = ++imageVersion;
-  generateChibi.disabled = true;
-  cardStatus.textContent = 'Criando sua ilustração…';
+  const url = URL.createObjectURL(file);
   try {
-    const response = await fetch('/api/card-image', { method: 'POST', body: file });
-    const data = await response.json();
-    if (!response.ok) throw new Error(data.error);
     const image = new Image();
-    image.src = 'data:image/png;base64,' + data.image;
+    image.src = url;
     await image.decode();
     if (version !== imageVersion) return;
     illustration = image;
     drawCard();
-    cardStatus.textContent = 'Ilustração pronta.';
-  } catch (error) {
-    if (version === imageVersion) cardStatus.textContent = error.message || 'Tente novamente.';
+  } catch {
+    if (version === imageVersion) cardStatus.textContent = 'Não foi possível abrir a foto.';
   } finally {
-    generateChibi.disabled = false;
+    URL.revokeObjectURL(url);
   }
 });
 
