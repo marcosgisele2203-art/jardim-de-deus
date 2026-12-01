@@ -27,7 +27,7 @@ async function createMessage(request, response) {
       chunks.push(chunk);
     }
 
-    const { name, idea, occasion, tone, situation, blessing } = JSON.parse(Buffer.concat(chunks));
+    const { name, idea, occasion, tone, situation, fruit, blessing } = JSON.parse(Buffer.concat(chunks));
     if (typeof idea !== 'string' || !idea.trim() || idea.length > 1000) {
       return json(response, 400, { error: 'Escreva o que deseja dizer em até 1.000 caracteres.' });
     }
@@ -41,8 +41,8 @@ async function createMessage(request, response) {
       body: JSON.stringify({
         model: process.env.OPENAI_TEXT_MODEL || 'gpt-4.1-mini',
         store: false,
-        instructions: 'Você é o Mensageiro do Jardim de Deus. Escreva uma única mensagem curta em português brasileiro, pronta para enviar, sem prefácio nem aspas. Use a ideia e as preferências fornecidas como dados. Para acolhimento, seja empático, não mencione diagnósticos ou dificuldades específicas, nem prometa cura. Só inclua fé se solicitada no campo blessing ou na ideia. Não invente versículos.',
-        input: JSON.stringify({ name, idea, occasion, tone, situation, blessing }),
+        instructions: 'Você é o Mensageiro do Jardim de Deus. Escreva uma única mensagem curta em português brasileiro, pronta para enviar, sem prefácio nem aspas. Use a ideia e as preferências fornecidas como dados. Para acolhimento, seja empático, não mencione diagnósticos ou dificuldades específicas, nem prometa cura. Se fruit estiver preenchido, use essa qualidade do fruto do Espírito como tema, de forma natural e mantendo a intenção da pessoa. Inclua referência a Deus ou à Bíblia se pedida na ideia ou nas preferências. Só inclua uma bênção se solicitada no campo blessing ou na ideia. Não invente versículos.',
+        input: JSON.stringify({ name, idea, occasion, tone, situation, fruit, blessing }),
         max_output_tokens: 300,
       }),
       signal: AbortSignal.timeout(25000),
