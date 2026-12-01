@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mensageiro · Jardim de Deus</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <main>
+    <header><p>Jardim de Deus</p><h1>Mensageiro</h1></header>
+    <form id="composer">
+      <label for="name">Para quem?</label>
+      <input id="name" maxlength="100" placeholder="Nome da pessoa">
+      <label for="idea">O que você quer dizer?</label>
+      <textarea id="idea" maxlength="1000" rows="5" required placeholder="Escreva sua ideia com suas próprias palavras"></textarea>
+      <p id="preferences" hidden></p>
+      <button id="customize" class="floating" type="button">✦ Personalizar</button>
+      <button id="generate" type="submit">Criar frase</button>
+      <button id="original" type="button" class="secondary">Usar minha frase</button>
+      <p id="status" role="status"></p>
+    </form>
+    <section id="result" hidden>
+      <h2 tabindex="-1">Sua mensagem está pronta</h2>
+      <label for="message">Sua mensagem</label>
+      <textarea id="message" maxlength="2000" rows="6"></textarea>
+      <button class="secondary" id="copy">Copiar mensagem</button>
+      <p id="copy-status" role="status"></p>
+    </section>
+  </main>
+  <dialog id="options" aria-labelledby="options-title">
+    <form method="dialog">
+      <h2 id="options-title">Personalizar</h2>
+      <label for="occasion">Ocasião</label>
+      <select id="occasion">
+        <option value="">Escolha uma ocasião</option><option>Bom dia</option><option>Aniversário</option><option>Agradecimento</option><option>Saudade</option><option>Acolher alguém</option><option>Outra</option>
+      </select>
+      <div id="occasion-detail" hidden>
+        <label for="other-occasion">Qual é a ocasião?</label>
+        <input id="other-occasion" maxlength="100">
+      </div>
+      <div id="care" hidden>
+        <label for="situation">O que a pessoa está vivendo?</label>
+        <select id="situation">
+          <option>Só quero mostrar que estou aqui</option><option>Tristeza</option><option>Ansiedade</option><option>Depressão</option><option>Solidão</option><option>Luto</option><option>Término amoroso</option><option>Problemas no trabalho</option><option>Dificuldade financeira</option><option>Outra situação</option>
+        </select>
+        <div id="situation-detail" hidden>
+          <label for="other-situation">Qual é a situação?</label>
+          <input id="other-situation" maxlength="150">
+        </div>
+      </div>
+      <label for="tone">Tom da mensagem</label>
+      <select id="tone">
+        <option value="">Escolha um tom</option><option>Carinhoso</option><option>Romântico</option><option>Animado</option><option>Alegre</option><option>Engraçado</option><option>Emocionante</option><option>Sereno</option><option>Encorajador</option>
+      </select>
+      <label class="check"><input type="checkbox" id="blessing"> Incluir uma bênção</label>
+      <button value="apply">Aplicar</button>
+    </form>
+  </dialog>
+</body>
+</html>
