@@ -4,6 +4,7 @@ const path = require('node:path');
 
 const assets = {
   '/': ['index.html', 'text/html'],
+  '/card.js': ['card.js', 'text/javascript'],
   '/app.js': ['app.js', 'text/javascript'],
   '/style.css': ['style.css', 'text/css'],
 };
